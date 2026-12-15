@@ -1,0 +1,29 @@
+# Python 虚拟环境
+.venv/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 测试缓存
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 日志
+logs/
+*.log
+
+# 环境变量与敏感信息
+.env
+.env.*
+!.env.example
+
+# 构建产物
+build/
+dist/
+*.egg-info/
+
+# 测试数据
+test_data/*
+!test_data/.gitkeep
