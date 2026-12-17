@@ -38,10 +38,4 @@ class Organizer:
             source=file.path
             destination=self.destination_dir/catagory(file)/file.path.name
             shutil.copy2(source,destination)
-    
-
-if __name__=="__main__":
-    o=Organizer(Path("E:/编程"),Path("E:/西北工业大学/新建文件夹"))
-    o.create_destination_dirs()
-    o.print_view_actions()
-    o.copy_files()
+            
