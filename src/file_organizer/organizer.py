@@ -2,6 +2,7 @@ from pathlib import Path
 from .models import FileInfo
 from .scanner import scan_dir
 from .classifier import catagory,file_types
+import shutil
 
 class Organizer:
     def __init__ (self,source_dir: Path,destination_dir: Path):
@@ -32,9 +33,15 @@ class Organizer:
         print("目标目录已存在同名文件，无法移动：")
         for file in self.files_cannot_move():
             print(file.path.name)
+    def copy_files(self):
+        for file in self.source_files:
+            source=file.path
+            destination=self.destination_dir/catagory(file)/file.path.name
+            shutil.copy2(source,destination)
     
 
 if __name__=="__main__":
     o=Organizer(Path("E:/编程"),Path("E:/西北工业大学/新建文件夹"))
     o.create_destination_dirs()
     o.print_view_actions()
+    o.copy_files()
