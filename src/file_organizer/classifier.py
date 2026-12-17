@@ -11,7 +11,7 @@ file_types={
 }
 def catagory(file:FileInfo):
     for file_type in file_types.keys():
-        if file.path.suffix() in file_types.get(file_type):
+        if file.path.suffix().lower() in file_types.get(file_type):
             return file_type
     return "Other"
 
