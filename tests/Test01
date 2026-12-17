@@ -1,0 +1,17 @@
+from file_organizer.organizer import Organizer
+from pathlib import Path
+
+
+def main():
+    o=Organizer(Path("E:/编程"),Path("E:/西北工业大学/新建文件夹"))
+    o.create_destination_dirs()
+    o.print_view_actions()
+    o.copy_files()
+
+    
+if __name__=="__main__":
+    main()
+
+
+
+
