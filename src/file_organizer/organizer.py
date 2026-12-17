@@ -12,7 +12,7 @@ class Organizer:
     def create_destination_dirs(self):
         for source_file in self.source_files:
             (self.destination_dir/catagory(source_file)).mkdir(parents=True,exist_ok=True)
-    def is_destination_file_exist(self,source_file: Path)->bool:
+    def is_destination_file_exist(self,source_file: FileInfo)->bool:
         return (self.destination_dir/catagory(source_file)/source_file.path.name).exists()
     def files_can_move(self) -> list[FileInfo]:
         files: list[FileInfo]=[]
@@ -34,14 +34,45 @@ class Organizer:
         for file in self.files_cannot_move():
             print(file.path.name)
     def copy_files(self):
-        for file in self.source_files:
+        for file in self.files_can_move():
             source=file.path
             destination=self.destination_dir/catagory(file)/file.path.name
             shutil.copy2(source,destination)
-    
 
-if __name__=="__main__":
-    o=Organizer(Path("E:/编程"),Path("E:/西北工业大学/新建文件夹"))
-    o.create_destination_dirs()
-    o.print_view_actions()
-    o.copy_files()
+class Cli:
+    source_dir: Path
+    destination_dir: Path
+    organizer:Organizer
+    def print_main_menu(self):
+        print('''╭──────────────────────────────────────────────────────╮
+│                                                      │
+│             SMART FILE ORGANIZER                     │
+│             智能文件整理工具  v1.0.0                 │
+│                                                      │
+╰──────────────────────────────────────────────────────╯''')
+    def set_source_dir(self):
+        while True:
+            source_dir=Path(input("请输入源目录绝对路径:"))
+            if source_dir.exists():
+                if scan_dir(source_dir=source_dir):
+                    self.source_dir=source_dir
+                    print("源目录设置成功，请不要移动或删除源目录！")
+                    break
+                else:
+                    print("源目录为空，请重新输入！")
+            else:
+                print("该路径不存在，请重新输入！")
+    def set_destination_dir(self):
+        while True:
+            destination=Path(input("请输入目标目录绝对路径（若不存在则自动创建）："))
+            try:
+                destination.mkdir(parents=True,exist_ok=True)
+            except OSError as e:
+                print("目录创建失败:",e)
+            else:
+                self.destination_dir=destination
+                print("目标目录创建成功或已经存在")
+    def create_organizer(self):
+        self.organizer=Organizer(source_dir=self.source_dir,destination_dir=self.destination_dir)
+
+
