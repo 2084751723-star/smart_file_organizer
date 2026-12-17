@@ -12,7 +12,7 @@ class Organizer:
     def create_destination_dirs(self):
         for source_file in self.source_files:
             (self.destination_dir/catagory(source_file)).mkdir(parents=True,exist_ok=True)
-    def is_destination_file_exist(self,source_file: Path)->bool:
+    def is_destination_file_exist(self,source_file: FileInfo)->bool:
         return (self.destination_dir/catagory(source_file)/source_file.path.name).exists()
     def files_can_move(self) -> list[FileInfo]:
         files: list[FileInfo]=[]
@@ -34,7 +34,7 @@ class Organizer:
         for file in self.files_cannot_move():
             print(file.path.name)
     def copy_files(self):
-        for file in self.source_files:
+        for file in self.files_can_move():
             source=file.path
             destination=self.destination_dir/catagory(file)/file.path.name
             shutil.copy2(source,destination)
