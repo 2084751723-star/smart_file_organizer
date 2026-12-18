@@ -13,6 +13,10 @@ class Organizer:
         self.source_dir=source_dir
         self.source_files: list[FileInfo]=source_files
         self.destination_dir=destination_dir
+        self.files_can_move=[]
+        self.files_cannot_move=[]
+        self.files_moved=[]
+        self.files_fail_moved=[]
     def create_destination_dirs(self):
         for source_file in self.source_files:
             (self.destination_dir/catagory(source_file)).mkdir(parents=True,exist_ok=True)
@@ -44,7 +48,13 @@ class Organizer:
         for file in self.files_can_move:
             source=file.path
             destination=self.destination_dir/catagory(file)/file.path.name
-            shutil.copy2(source,destination)
+            try:
+                shutil.copy2(source,destination)
+            except OSError:
+                self.files_fail_moved.append(file)
+            else:
+                self.files_moved.append(file)
+
 
 class Cli:
     source_dir: Path
@@ -116,6 +126,12 @@ class Cli:
                 print("输入有误，请重新输入！")
         if confirm==False:
             print("用户已取消执行！")
+            return
         else:
+            print("[4/4]正在整理文件……")
             self.organizer.copy_files()
-    
+            print("整理完成！\n整理结果:")
+            print(f"已扫描文件：{len(self.organizer.source_files)}\n移动成功：{len(self.organizer.files_moved)}\n移动失败：{len(self.organizer.files_fail_moved)}\n存在同名文件跳过移动：{len(self.organizer.files_cannot_move)}")
+            return
+        
+
