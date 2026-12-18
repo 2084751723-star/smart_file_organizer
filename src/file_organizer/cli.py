@@ -37,17 +37,22 @@ class Cli:
                 print("该路径不存在，请重新输入！")
     def set_destination_dir(self):
         while True:
-            destination=Path(input("请输入目标目录绝对路径（若不存在则自动创建）："))
-            try:
-                destination.mkdir(parents=True,exist_ok=True)
-            except OSError as e:
-                print("目录创建失败:",e)
-                logger.error("目标根目录创建失败:%s",e)
-            else:
+            destination=Path(input("请输入目标目录绝对路径(禁止直接使用磁盘根目录)："))
+            if str(destination)==str(destination.parent):
+                print("禁止直接使用磁盘根目录！请重新输入！")
+                continue
+            if destination.exists():
                 self.destination_dir=destination
-                logger.info("创建了目标根目录:%s",str(self.destination_dir))
-                print("目标目录指定成功！")
+                print("目标路径设置成功！")
                 break
+            else:
+                if not Path(destination.anchor).exists():
+                    print("目标路径不可达，请重新输入！")
+                    continue
+                else:
+                    self.destination_dir=destination
+                    print("目标路径设置成功！")
+                    break        
     def create_organizer(self):
         self.organizer=Organizer(source_dir=self.source_dir,destination_dir=self.destination_dir,source_files=self.source_files)
     def print_main_menu2(self):
@@ -73,7 +78,6 @@ class Cli:
             choice=input("确认执行整理？(默认N)[y/N]:").strip().lower()
             if choice=="y":
                 self.organizer.create_destination_dirs()
-                logger.info("目标子目录创建成功")
                 confirm=True
                 break
             elif choice=="n" or (not choice):
