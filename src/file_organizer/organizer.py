@@ -30,6 +30,7 @@ class Organizer:
         print("可移动文件：")
         for file in self.files_can_move():
             print(file.path.name)
+        print("="*50)
         print("目标目录已存在同名文件，无法移动：")
         for file in self.files_cannot_move():
             print(file.path.name)
@@ -81,5 +82,19 @@ class Cli:
                 break
     def create_organizer(self):
         self.organizer=Organizer(source_dir=self.source_dir,destination_dir=self.destination_dir)
-
+    def print_main_menu2(self):
+        file_num=len(self.source_files)
+        sum_size=0
+        for file in self.source_files:
+            sum_size+=file.size_bytes
+        print(f"[2/4]扫描文件……\n共发现 {file_num} 个文件，占用空间 {sum_size} 字节")
+        print("[3/4]整理方案预览")
+        files_can_move=self.organizer.files_can_move()
+        files_cannot_move=self.organizer.files_cannot_move()
+        print("="*50)
+        self.organizer.print_view_actions()
+        print(f'''  ┌─────────────────────────────────────────────┐
+  │ 预计移动{len(files_can_move):^5}个文件，跳过{len(files_cannot_move):^5}个冲突文件    │
+  │ 所有同名文件均会保留，不会覆盖已有文件。    │
+  └─────────────────────────────────────────────┘''')
 
