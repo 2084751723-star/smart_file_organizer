@@ -40,9 +40,11 @@ class Cli:
                 destination.mkdir(parents=True,exist_ok=True)
             except OSError as e:
                 print("目录创建失败:",e)
+                logger.error("目标根目录创建失败:%s",e)
             else:
                 self.destination_dir=destination
-                print("目标目录创建成功或已经存在")
+                logger.info("创建了目标根目录:%s",str(self.destination_dir))
+                print("目标目录指定成功！")
                 break
     def create_organizer(self):
         self.organizer=Organizer(source_dir=self.source_dir,destination_dir=self.destination_dir,source_files=self.source_files)
@@ -69,14 +71,17 @@ class Cli:
             choice=input("确认执行整理？(默认N)[y/N]:").strip().lower()
             if choice=="y":
                 self.organizer.create_destination_dirs()
+                logger.info("目标子目录创建成功")
                 confirm=True
                 break
             elif choice=="n" or (not choice):
+                logger.info("用户取消整理操作")
                 break
             else:
                 print("输入有误，请重新输入！")
         if confirm==False:
             print("用户已取消执行！")
+            logger.info("用户取消整理操作")
             return
         else:
             print("[4/4]正在整理文件……")
