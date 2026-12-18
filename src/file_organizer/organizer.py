@@ -49,8 +49,11 @@ class Organizer:
             source=file.path
             destination=self.destination_dir/catagory(file)/file.path.name
             try:
-                shutil.copy2(source,destination)
-            except OSError:
+                if not self.is_destination_file_exist(source_file=file):
+                    shutil.copy2(source,destination)
+                else:
+                    raise OSError("目标目录中存在此文件的同名文件，跳过复制")
+            except OSError as e:
                 self.files_fail_moved.append(file)
             else:
                 self.files_moved.append(file)
