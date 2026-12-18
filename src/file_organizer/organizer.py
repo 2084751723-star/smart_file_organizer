@@ -120,6 +120,7 @@ class Cli:
         while True:
             choice=input("确认执行整理？(默认N)[y/N]:").strip().lower()
             if choice=="y":
+                self.organizer.create_destination_dirs()
                 confirm=True
                 break
             elif choice=="n" or (not choice):
