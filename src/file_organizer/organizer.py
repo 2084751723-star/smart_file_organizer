@@ -23,7 +23,10 @@ class Organizer:
     def create_destination_dirs(self):
         for source_file in self.source_files:
             (self.destination_dir/catagory(source_file)).mkdir(parents=True,exist_ok=True)
-            logger.info("创建了目标文件夹:%s",str(self.destination_dir/catagory(source_file)))
+            if (self.destination_dir/catagory(source_file)).exists():
+                continue
+            else:
+                logger.info("创建了目标文件夹:%s",str(self.destination_dir/catagory(source_file)))
     def is_destination_file_exist(self,source_file: FileInfo)->bool:
         return (self.destination_dir/catagory(source_file)/source_file.path.name).exists()
     def set_files_can_move(self) :

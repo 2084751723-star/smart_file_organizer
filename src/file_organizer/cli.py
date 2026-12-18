@@ -77,7 +77,6 @@ class Cli:
                 confirm=True
                 break
             elif choice=="n" or (not choice):
-                logger.info("用户取消整理操作")
                 break
             else:
                 print("输入有误，请重新输入！")
