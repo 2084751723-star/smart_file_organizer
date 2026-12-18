@@ -40,23 +40,32 @@ class Cli:
     def set_destination_dir(self):
         while True:
             destination=Path(input("请输入目标目录绝对路径(禁止直接使用磁盘根目录)："))
+            is_overlap=False
+            if self.source_dir.resolve() == destination.resolve() or self.source_dir.resolve().is_relative_to(destination.resolve()) or destination.resolve().is_relative_to(self.source_dir.resolve()):
+                is_overlap=True
             if not destination.is_absolute():
                 continue
             if str(destination)==str(destination.parent):
                 print("禁止直接使用磁盘根目录！请重新输入！")
                 continue
             if destination.exists() and destination.is_dir():
-                if self.source_dir == destination or self.source_dir.is_relative_to(destination) or destination.is_relative_to(self.source_dir):
+                if is_overlap:
                     print("目标目录与源目录存在重合关系，请重新输入！")
                     continue
                 self.destination_dir=destination
                 print("目标路径设置成功！")
                 break
+            elif destination.exists() and not destination.is_dir():
+                print("目标不是目录，请重新输入！")
+                continue
             else:
                 if not Path(destination.anchor).exists():
                     print("目标路径不可达，请重新输入！")
                     continue
                 else:
+                    if is_overlap:
+                        print("目标目录与源目录存在重合关系，请重新输入！")
+                        continue
                     self.destination_dir=destination
                     print("目标路径设置成功！")
                     break        
