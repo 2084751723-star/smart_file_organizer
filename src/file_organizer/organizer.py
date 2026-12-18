@@ -54,12 +54,15 @@ class Cli:
         while True:
             source_dir=Path(input("请输入源目录绝对路径:"))
             if source_dir.exists():
-                if scan_dir(source_dir=source_dir):
-                    self.source_dir=source_dir
-                    print("源目录设置成功，请不要移动或删除源目录！")
-                    break
+                if source_dir.is_dir():
+                    if scan_dir(source_dir=source_dir):
+                        self.source_dir=source_dir
+                        print("源目录设置成功，请不要移动或删除源目录！")
+                        break
+                    else:
+                        print("源目录为空，请重新输入！")                
                 else:
-                    print("源目录为空，请重新输入！")
+                    print("目标路径不是目录，请重新输入！")
             else:
                 print("该路径不存在，请重新输入！")
     def set_destination_dir(self):
