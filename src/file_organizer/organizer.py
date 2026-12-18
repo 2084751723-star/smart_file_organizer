@@ -26,13 +26,13 @@ class Organizer:
             if self.is_destination_file_exist(source_file=source_file):
                 files.append(source_file)
         return files
-    def print_view_actions(self):
+    def print_view_actions(self,files_can_move: list[FileInfo],files_cannot_move: list[FileInfo]):
         print("可移动文件：")
-        for file in self.files_can_move():
+        for file in files_can_move:
             print(file.path.name)
         print("="*50)
         print("目标目录已存在同名文件，无法移动：")
-        for file in self.files_cannot_move():
+        for file in files_cannot_move:
             print(file.path.name)
     def copy_files(self):
         for file in self.files_can_move():
@@ -92,7 +92,7 @@ class Cli:
         files_can_move=self.organizer.files_can_move()
         files_cannot_move=self.organizer.files_cannot_move()
         print("="*50)
-        self.organizer.print_view_actions()
+        self.organizer.print_view_actions(files_can_move=files_can_move,files_cannot_move=files_cannot_move)
         print(f'''  ┌─────────────────────────────────────────────┐
   │ 预计移动{len(files_can_move):^5}个文件，跳过{len(files_cannot_move):^5}个冲突文件    │
   │ 所有同名文件均会保留，不会覆盖已有文件。    │
