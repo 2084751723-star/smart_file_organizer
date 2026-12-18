@@ -22,20 +22,20 @@ class Organizer:
             (self.destination_dir/catagory(source_file)).mkdir(parents=True,exist_ok=True)
     def is_destination_file_exist(self,source_file: FileInfo)->bool:
         return (self.destination_dir/catagory(source_file)/source_file.path.name).exists()
-    def files_can_move(self) -> list[FileInfo]:
+    def set_files_can_move(self) :
         files: list[FileInfo]=[]
         for source_file in self.source_files:
             if not self.is_destination_file_exist(source_file=source_file):
                 files.append(source_file)
         self.files_can_move=files
-        return files
-    def files_cannot_move(self) -> list[FileInfo]:
+        return 
+    def set_files_cannot_move(self) :
         files: list[FileInfo]=[]
         for source_file in self.source_files:
             if self.is_destination_file_exist(source_file=source_file):
                 files.append(source_file)
         self.files_cannot_move=files
-        return files
+        return 
     def print_view_actions(self,files_can_move: list[FileInfo],files_cannot_move: list[FileInfo]):
         print("可移动文件：")
         for file in files_can_move:
@@ -105,8 +105,10 @@ class Cli:
             sum_size+=file.size_bytes
         print(f"[2/4]扫描文件……\n共发现 {file_num} 个文件，占用空间 {sum_size} 字节")
         print("[3/4]整理方案预览")
-        files_can_move=self.organizer.files_can_move()
-        files_cannot_move=self.organizer.files_cannot_move()
+        self.organizer.set_files_can_move()
+        self.organizer.set_files_cannot_move()
+        files_can_move=self.organizer.files_can_move
+        files_cannot_move=self.organizer.files_cannot_move
         print("="*50)
         self.organizer.print_view_actions(files_can_move=files_can_move,files_cannot_move=files_cannot_move)
         print(f'''  ┌─────────────────────────────────────────────┐
