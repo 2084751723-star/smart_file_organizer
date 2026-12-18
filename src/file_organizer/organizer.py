@@ -5,9 +5,9 @@ from .classifier import catagory,file_types
 import shutil
 
 class Organizer:
-    def __init__ (self,source_dir: Path,destination_dir: Path):
+    def __init__ (self,source_dir: Path,destination_dir: Path,source_files: list[FileInfo]):
         self.source_dir=source_dir
-        self.source_files: list[FileInfo]=scan_dir(self.source_dir)
+        self.source_files: list[FileInfo]=source_files
         self.destination_dir=destination_dir
     def create_destination_dirs(self):
         for source_file in self.source_files:
@@ -81,7 +81,7 @@ class Cli:
                 print("目标目录创建成功或已经存在")
                 break
     def create_organizer(self):
-        self.organizer=Organizer(source_dir=self.source_dir,destination_dir=self.destination_dir)
+        self.organizer=Organizer(source_dir=self.source_dir,destination_dir=self.destination_dir,source_files=self.source_files)
     def print_main_menu2(self):
         file_num=len(self.source_files)
         sum_size=0
