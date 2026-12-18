@@ -43,6 +43,7 @@ class Cli:
     source_dir: Path
     destination_dir: Path
     organizer:Organizer
+    source_files: list[FileInfo]
     def print_main_menu(self):
         print('''╭──────────────────────────────────────────────────────╮
 │                                                      │
@@ -55,8 +56,10 @@ class Cli:
             source_dir=Path(input("请输入源目录绝对路径:"))
             if source_dir.exists():
                 if source_dir.is_dir():
-                    if scan_dir(source_dir=source_dir):
+                    files: list[FileInfo]=scan_dir(source_dir=source_dir)
+                    if files:
                         self.source_dir=source_dir
+                        self.source_files=files
                         print("源目录设置成功，请不要移动或删除源目录！")
                         break
                     else:
