@@ -46,6 +46,9 @@ class Cli:
                 print("禁止直接使用磁盘根目录！请重新输入！")
                 continue
             if destination.exists() and destination.is_dir():
+                if self.source_dir == destination or self.source_dir.is_relative_to(destination) or destination.is_relative_to(self.source_dir):
+                    print("目标目录与源目录存在重合关系，请重新输入！")
+                    continue
                 self.destination_dir=destination
                 print("目标路径设置成功！")
                 break
