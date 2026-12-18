@@ -72,6 +72,7 @@ class Cli:
             else:
                 self.destination_dir=destination
                 print("目标目录创建成功或已经存在")
+                break
     def create_organizer(self):
         self.organizer=Organizer(source_dir=self.source_dir,destination_dir=self.destination_dir)
 
