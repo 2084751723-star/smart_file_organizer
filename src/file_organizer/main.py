@@ -1,6 +1,7 @@
 from file_organizer.cli import Cli
-
+from file_organizer.logger import setup_logging
 def main():
+    setup_logging()
     cli=Cli()
     cli.print_main_menu()
     cli.set_source_dir()

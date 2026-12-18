@@ -2,7 +2,9 @@ from .organizer import Organizer
 from pathlib import Path
 from .models import FileInfo
 from .scanner import scan_dir
-from .logger import logger
+import logging
+
+logger = logging.getLogger(__name__)
 
 class Cli:
     source_dir: Path

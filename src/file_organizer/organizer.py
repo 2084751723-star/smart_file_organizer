@@ -3,7 +3,9 @@ from .models import FileInfo
 from .scanner import scan_dir
 from .classifier import catagory,file_types
 import shutil
-from .logger import logger
+import logging
+
+logger = logging.getLogger(__name__)
 
 class Organizer:
     files_can_move: list[FileInfo]
