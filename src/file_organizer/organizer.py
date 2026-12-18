@@ -5,6 +5,10 @@ from .classifier import catagory,file_types
 import shutil
 
 class Organizer:
+    files_can_move: list[FileInfo]
+    files_cannot_move: list[FileInfo]
+    files_moved: list[FileInfo]
+    files_fail_moved: list[FileInfo]
     def __init__ (self,source_dir: Path,destination_dir: Path,source_files: list[FileInfo]):
         self.source_dir=source_dir
         self.source_files: list[FileInfo]=source_files
@@ -19,12 +23,14 @@ class Organizer:
         for source_file in self.source_files:
             if not self.is_destination_file_exist(source_file=source_file):
                 files.append(source_file)
+        self.files_can_move=files
         return files
     def files_cannot_move(self) -> list[FileInfo]:
         files: list[FileInfo]=[]
         for source_file in self.source_files:
             if self.is_destination_file_exist(source_file=source_file):
                 files.append(source_file)
+        self.files_cannot_move=files
         return files
     def print_view_actions(self,files_can_move: list[FileInfo],files_cannot_move: list[FileInfo]):
         print("可移动文件：")
@@ -35,7 +41,7 @@ class Organizer:
         for file in files_cannot_move:
             print(file.path.name)
     def copy_files(self):
-        for file in self.files_can_move():
+        for file in self.files_can_move:
             source=file.path
             destination=self.destination_dir/catagory(file)/file.path.name
             shutil.copy2(source,destination)
@@ -97,4 +103,19 @@ class Cli:
   │ 预计移动{len(files_can_move):^5}个文件，跳过{len(files_cannot_move):^5}个冲突文件    │
   │ 所有同名文件均会保留，不会覆盖已有文件。    │
   └─────────────────────────────────────────────┘''')
-
+    def copy_files(self):
+        confirm: bool=False
+        while True:
+            choice=input("确认执行整理？(默认N)[y/N]:").strip().lower()
+            if choice=="y":
+                confirm=True
+                break
+            elif choice=="n" or (not choice):
+                break
+            else:
+                print("输入有误，请重新输入！")
+        if confirm==False:
+            print("用户已取消执行！")
+        else:
+            self.organizer.copy_files()
+    
