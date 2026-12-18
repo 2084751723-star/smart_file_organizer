@@ -21,6 +21,8 @@ class Cli:
     def set_source_dir(self):
         while True:
             source_dir=Path(input("请输入源目录绝对路径:"))
+            if not source_dir.is_absolute():
+                continue
             if source_dir.exists():
                 if source_dir.is_dir():
                     files: list[FileInfo]=scan_dir(source_dir=source_dir)
@@ -38,10 +40,12 @@ class Cli:
     def set_destination_dir(self):
         while True:
             destination=Path(input("请输入目标目录绝对路径(禁止直接使用磁盘根目录)："))
+            if not destination.is_absolute():
+                continue
             if str(destination)==str(destination.parent):
                 print("禁止直接使用磁盘根目录！请重新输入！")
                 continue
-            if destination.exists():
+            if destination.exists() and destination.is_dir():
                 self.destination_dir=destination
                 print("目标路径设置成功！")
                 break
