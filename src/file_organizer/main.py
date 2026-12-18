@@ -1,4 +1,4 @@
-from file_organizer.organizer import Cli
+from file_organizer.cli import Cli
 
 def main():
     cli=Cli()
