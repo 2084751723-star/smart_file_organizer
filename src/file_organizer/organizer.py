@@ -4,7 +4,9 @@ from .scanner import scan_dir
 from .classifier import catagory,file_types
 import shutil
 import logging
-
+from rich.table import Table
+from rich.console import Console
+console=Console()
 logger = logging.getLogger(__name__)
 
 class Organizer:
@@ -43,13 +45,15 @@ class Organizer:
         self.files_cannot_move=files
         return 
     def print_view_actions(self,files_can_move: list[FileInfo],files_cannot_move: list[FileInfo]):
-        print("可移动文件：")
+        table=Table(title="[yellow]文件整理预览[/]")
+        table.add_column("文件名")
+        table.add_column("分类")
+        table.add_column("状态")
         for file in files_can_move:
-            print(file.path.name)
-        print("="*50)
-        print("目标目录已存在同名文件，无法移动：")
+            table.add_row(f"[cyan]{file.path.name}[/]",f"[cyan]{catagory(file)}[/]","[bold green]可复制[/]")
         for file in files_cannot_move:
-            print(file.path.name)
+            table.add_row(f"[cyan]{file.path.name}[/]",f"[cyan]{catagory(file)}[/]","[bold red]同名冲突，无法移动[/]")
+        console.print(table)
     def copy_files(self):
         for file in self.files_can_move:
             source=file.path

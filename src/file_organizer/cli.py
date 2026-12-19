@@ -84,12 +84,11 @@ class Cli:
         for file in self.source_files:
             sum_size+=file.size_bytes
         console.print(f"[cyan]2/4[/]\n[yellow]扫描文件……[/]\n\n[bold green]共发现[/][cyan] {file_num} [/][bold green]个文件\n占用空间[/][cyan] {sum_size} [/][bold green]字节[/]")
-        console.print("[cyan]3/4[/]\n[yellow]整理方案预览：[/]")
+        console.print("[cyan]3/4[/]\n")
         self.organizer.set_files_can_move()
         self.organizer.set_files_cannot_move()
         files_can_move=self.organizer.files_can_move
         files_cannot_move=self.organizer.files_cannot_move
-        console.print("[yellow]=[/]"*50)
         self.organizer.print_view_actions(files_can_move=files_can_move,files_cannot_move=files_cannot_move)
         panel = Panel(
             f"[bold green]预计移动[/][cyan]{len(files_can_move)}[/][bold green]个文件，[/][bold red]跳过[/][cyan]{len(files_cannot_move)}[/][bold red]个冲突文件[/]\n[yellow]所有同名文件均会保留，不会覆盖已有文件。[/]",
