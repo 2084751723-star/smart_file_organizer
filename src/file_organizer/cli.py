@@ -23,6 +23,10 @@ class Cli:
             padding=(1, 4)
         )
         console.print(panel)
+        console.print("\n按回车键继续……",style="cyan")
+        input()
+        console.clear()
+        return
     def set_source_dir(self):
         while True:
             console.print("请输入源目录绝对路径:", style="cyan")
@@ -36,6 +40,9 @@ class Cli:
                         self.source_dir=source_dir
                         self.source_files=files
                         console.print("[bold green]源目录设置成功，[/][bold red]请不要移动或删除源目录！[/]")
+                        console.print("\n按回车键继续……",style="cyan")
+                        input()
+                        console.clear()
                         break
                     else:
                         console.print("源目录为空，请重新输入！",style="bold red")                
@@ -61,6 +68,9 @@ class Cli:
                     continue
                 self.destination_dir=destination
                 console.print("目标路径设置成功！",style="bold green")
+                console.print("\n按回车键继续……",style="cyan")
+                input()
+                console.clear()
                 break
             elif destination.exists() and not destination.is_dir():
                 console.print("目标不是目录，请重新输入！",style="bold red")
@@ -75,6 +85,9 @@ class Cli:
                         continue
                     self.destination_dir=destination
                     console.print("目标路径设置成功！",style="bold green")
+                    console.print("\n按回车键继续……",style="cyan")
+                    input()
+                    console.clear()
                     break        
     def create_organizer(self):
         self.organizer=Organizer(source_dir=self.source_dir,destination_dir=self.destination_dir,source_files=self.source_files)
@@ -84,6 +97,9 @@ class Cli:
         for file in self.source_files:
             sum_size+=file.size_bytes
         console.print(f"[cyan]2/4[/]\n[yellow]扫描文件……[/]\n\n[bold green]共发现[/][cyan] {file_num} [/][bold green]个文件\n占用空间[/][cyan] {sum_size} [/][bold green]字节[/]")
+        console.print("\n按回车键继续……",style="cyan")
+        input()
+        console.clear()
         console.print("[cyan]3/4[/]\n")
         self.organizer.set_files_can_move()
         self.organizer.set_files_cannot_move()
@@ -97,6 +113,9 @@ class Cli:
             padding=(1, 4)
         )
         console.print(panel)
+        console.print("\n按回车键继续……",style="cyan")
+        input()
+        console.clear()
     def copy_files(self):
         confirm: bool=False
         while True:
@@ -113,6 +132,9 @@ class Cli:
         if confirm==False:
             console.print("用户已取消执行！",style="bold red")
             logger.info("用户取消整理操作")
+            console.print("\n按回车键退出……",style="cyan")
+            input()
+            console.clear()
             return
         else:
             console.print("[cyan]4/4[/]\n[yellow]正在整理文件……[/]")
@@ -125,5 +147,8 @@ class Cli:
                 padding=(1, 4)
             )
             console.print(panel)
+            console.print("\n按回车键退出……",style="cyan")
+            input()
+            console.clear()
             return
         
